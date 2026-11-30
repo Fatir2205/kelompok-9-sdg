@@ -1,1 +1,16 @@
+### 3. Query Pencarian & Optimisasi (Filter Context)
+GET https://localhost:9200/navimadiun_kel9/_search
+Authorization: Basic elastic OyPadnf==5Rp9U9m2JxX
+Content-Type: application/json
+
+{
+  "query": {
+    "bool": {
+      "filter": [
+        { "term": { "jenis_jalan": "Protokol" } },
+        { "range": { "total_kendaraan": { "gte": 200 } } }
+      ]
+    }
+  }
+}
 
