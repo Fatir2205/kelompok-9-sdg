@@ -1,1 +1,27 @@
+### 1. Membuat Mapping Indeks Elasticsearch (NaviMadiun)
+PUT https://localhost:9200/navimadiun_kel9
+Authorization: Basic elastic OyPadnf==5Rp9U9m2JxX
+Content-Type: application/json
+
+{
+  "mappings": {
+    "properties": {
+      "id_ruas": { "type": "integer" },
+      "nama_ruas": { "type": "text" },
+      "jenis_jalan": { "type": "keyword" },
+      "panjang": { "type": "float" },
+      "lebar_jalan": { "type": "float" },
+      "kecepatan_normal": { "type": "integer" },
+      "total_kendaraan": { "type": "integer" },
+      "geometri": {
+        "properties": {
+          "koordinat_awal": { "type": "geo_point" },
+          "koordinat_akhir": { "type": "geo_point" }
+        }
+      },
+      "jalur_khusus_bus": { "type": "boolean" },
+      "titik_persimpangan": { "type": "keyword" }
+    }
+  }
+}
 
