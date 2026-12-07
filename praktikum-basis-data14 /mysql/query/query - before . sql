@@ -1,1 +1,6 @@
+-- Kueri awal sebelum optimisasi (Query Awal)
+SELECT * 
+FROM ruas_jalan r
+JOIN pemantauan_lalin p ON r.id_ruas = p.id_ruas
+WHERE p.status_kepadatan = 'Padat';
 
