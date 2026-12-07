@@ -1,1 +1,2 @@
-
+CREATE INDEX idx_pemantauan_ruas ON pemantauan_lalin(id_ruas);
+CREATE INDEX idx_pemantauan_status ON pemantauan_lalin(status_kepadatan);
