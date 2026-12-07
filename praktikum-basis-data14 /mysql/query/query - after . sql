@@ -1,1 +1,12 @@
+-- Kueri setelah optimisasi (Query Diperbaiki)
+SELECT 
+    r.id_ruas,
+    r.nama_ruas,
+    r.jenis_jalan,
+    p.total_kendaraan,
+    p.status_kepadatan,
+    p.waktu_pantau
+FROM ruas_jalan r
+JOIN pemantauan_lalin p ON r.id_ruas = p.id_ruas
+WHERE p.status_kepadatan = 'Padat';
 
