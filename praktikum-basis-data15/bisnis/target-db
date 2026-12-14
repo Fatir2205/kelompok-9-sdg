@@ -1,1 +1,73 @@
+### 1. Membuat Indeks & Mapping (Create Index)
+PUT https://localhost:9200/navimdn
+Authorization: Basic elastic OyPadnf==5Rp9U9m2JxX
+Content-Type: application/json
+
+{
+  "mappings": {
+    "properties": {
+      "id_ruas": { "type": "integer" },
+      "nama_ruas": { "type": "text" },
+      "jenis_jalan": { "type": "keyword" },
+      "panjang": { "type": "float" },
+      "total_kendaraan": { "type": "integer" },
+      "geometri": {
+        "properties": {
+          "koordinat_awal": { "type": "geo_point" },
+          "koordinat_akhir": { "type": "geo_point" }
+        }
+      },
+      "titik_persimpangan": { "type": "keyword" }
+    }
+  }
+}
+
+### C - CREATE (Menambah Dokumen Ruas Jalan)
+PUT https://localhost:9200/navimdn/_doc/1
+Authorization: Basic elastic OyPadnf==5Rp9U9m2JxX
+Content-Type: application/json
+
+{
+  "id_ruas": 1,
+  "nama_ruas": "Jl. Serayu",
+  "jenis_jalan": "Protokol",
+  "panjang": 5.40,
+  "total_kendaraan": 350,
+  "geometri": {
+    "koordinat_awal": [111.52, -7.62],
+    "koordinat_akhir": [111.53, -7.63]
+  },
+  "titik_persimpangan": ["Simpang Serayu", "Tugu Pendekar"]
+}
+
+### R - READ (Mencari dan Membaca Data)
+GET https://localhost:9200/navimdn/_search
+Authorization: Basic elastic OyPadnf==5Rp9U9m2JxX
+Content-Type: application/json
+
+{
+  "query": {
+    "bool": {
+      "filter": [
+        { "term": { "jenis_jalan": "Protokol" } },
+        { "range": { "total_kendaraan": { "gte": 200 } } }
+      ]
+    }
+  }
+}
+
+### U - UPDATE (Memperbarui Atribut Dokumen)
+POST https://localhost:9200/navimdn/_update/1
+Authorization: Basic elastic OyPadnf==5Rp9U9m2JxX
+Content-Type: application/json
+
+{
+  "doc": {
+    "total_kendaraan": 450
+  }
+}
+
+### D - DELETE (Menghapus Dokumen)
+DELETE https://localhost:9200/navimdn/_doc/1
+Authorization: Basic elastic OyPadnf==5Rp9U9m2JxX
 
